@@ -1,0 +1,120 @@
+@font-face {
+  font-family: Moonlight Copper;
+  src: local("Copperplate Gothic Bold"), local("CopperplateGothic-Bold"), local("Copperplate Gothic Light"), url("cinzel-latin-600-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Moonlight Bookman;
+  src: local("Bookman Old Style Bold"), local("BookmanOldStyle-Bold"), local("Bookman Old Style");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  color: #f0e9fa;
+  background: #171321;
+  font: 13px/1.35 "Segoe UI", sans-serif;
+  --muted: #b0a1c2;
+  --border: #413451;
+  --accent: #cbb2fd;
+  --blue: #a5baff;
+}
+* { box-sizing: border-box; }
+.symbols { display: none; }
+body {
+  min-height: 100dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #554467;
+  background: radial-gradient(ellipse at 25% 0%, #2c2039, transparent 53%), #171321;
+  user-select: none;
+  overflow-x: hidden;
+}
+button { color: inherit; font: inherit; }
+button:focus-visible { outline: 2px solid #c6a9fb; outline-offset: 2px; }
+.top {
+  padding: 14px 14px 12px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  -webkit-app-region: drag;
+}
+.moon { width: 43px; height: 43px; flex: 0 0 auto; }
+.brand { min-width: 0; }
+.brand h1 { margin: 0; font: 600 19px/1.04 "Moonlight Copper", Georgia, serif; letter-spacing: .035em; color: #ede0ff; }
+.brand p { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+.buttons { margin-left: auto; display: flex; gap: 2px; -webkit-app-region: no-drag; }
+.buttons button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.buttons button:hover { color: #f4e7ff; background: #3a2a4d; }
+.buttons button[aria-pressed="true"] { border-color: #605077; color: var(--accent); background: #332645; }
+.buttons button:disabled { opacity: .35; cursor: default; }
+.buttons svg {
+  width: 16px; height: 16px; fill: none; stroke: currentColor;
+  stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+}
+main { display: grid; padding: 0 14px; gap: 10px; }
+.card {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: linear-gradient(125deg,#282037,#20192d 76%);
+  min-width: 0;
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card h2 { margin: 0; font: 600 14px/1.2 "Moonlight Bookman", Georgia, serif; white-space: nowrap; }
+.model {
+  min-width: 0; color: var(--muted); font-size: 11px;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.readings {
+  display: grid; grid-template-columns: minmax(73px, 1fr) minmax(93px, 1.1fr) minmax(72px, 1.3fr);
+  align-items: end; gap: 8px; margin: 10px 0 8px;
+}
+.caption { display: block; color: var(--muted); font-size: 10px; }
+.readings strong { display: block; font-size: 24px; font-weight: 580; line-height: 1.12; color: var(--accent); }
+.graphics .readings strong { color: var(--blue); }
+.readings .heat strong { color: #f0e7f8; }
+.readings .heat strong[data-heat="warm"] { color: #ffd18f; }
+.readings .heat strong[data-heat="hot"] { color: #ff9aaf; }
+.chart { width: 100%; height: 41px; min-width: 0; border-radius: 5px; background: #17112290; }
+.card-foot {
+  display: flex; justify-content: space-between; gap: 4px 9px; flex-wrap: wrap;
+  min-height: 14px; font-size: 10px; line-height: 1.35; color: var(--muted);
+}
+.card-foot span { white-space: nowrap; }
+strong, progress, time { font-variant-numeric: tabular-nums; }
+.compact h2 { font-size: 13px; }
+.compact strong { font-size: 15px; color: var(--accent); }
+.disk strong { color: #cdc0df; font-size: 13px; }
+progress {
+  display: block; appearance: none; width: 100%; height: 6px;
+  border: 0; border-radius: 6px; margin: 8px 0 7px; background: #110d1b;
+}
+progress::-webkit-progress-bar { background: #110d1b; border-radius: 6px; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, #8264b5, #c9abf6); border-radius: 6px; }
+.disk progress::-webkit-progress-value { background: linear-gradient(90deg, #5c5372, #a59abf); }
+footer {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 34px; padding: 0 16px; margin-top: auto; color: var(--muted); font-size: 10px;
+}
+#connection { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+#connection i { width: 6px; height: 6px; border-radius: 50%; background: #917da8; }
+#connection[data-live="true"] i { background: #bfa5f5; box-shadow: 0 0 7px #c5a5f273; }
+time { white-space: nowrap; }
+@media (max-width: 365px) {
+  .buttons button { width: 26px; }
+  .top { gap: 6px; padding-inline: 8px; }
+  main { padding-inline: 8px; }
+}

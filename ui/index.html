@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'">
+  <title>Moonlight Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="panel.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="m14 3 7 7-3 1-3 4v3l-2 2-8-8 2-2h3l4-3 1-3M5 19l4-4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8M8 10h8m-2-2 2 2-2 2"/></symbol>
+    <symbol id="i-hide" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  </svg>
+  <header class="top">
+    <img class="moon" src="moon.png" alt="">
+    <div class="brand"><h1 lang="en">Moonlight</h1><p>Мониторинг ПК</p></div>
+    <div class="buttons">
+      <button id="pin" type="button" title="Поверх окон" aria-label="Поверх окон" aria-pressed="true"><svg><use href="#i-pin"/></svg></button>
+      <button id="monitor" type="button" title="Перенести на другой монитор" aria-label="Перенести на другой монитор"><svg><use href="#i-monitor"/></svg></button>
+      <button id="hide" type="button" title="Свернуть в трей" aria-label="Свернуть в трей"><svg><use href="#i-hide"/></svg></button>
+      <button id="settings" type="button" title="Меню виджета" aria-label="Меню виджета"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card processor" aria-labelledby="cpu-label">
+      <div class="card-top"><h2 id="cpu-label">Процессор</h2><span id="cpu-name" class="model">—</span></div>
+      <div class="readings">
+        <div><span class="caption">Загрузка</span><strong id="cpu-load">—</strong></div>
+        <div class="heat"><span class="caption">Температура</span><strong id="cpu-temp">—</strong></div>
+        <canvas id="cpu-chart" class="chart" role="img" aria-label="Загрузка процессора, последние 60 секунд"></canvas>
+      </div>
+      <div id="cpu-details" class="card-foot"></div>
+    </section>
+
+    <section class="card graphics" aria-labelledby="gpu-label">
+      <div class="card-top"><h2 id="gpu-label">Видеокарта</h2><span id="gpu-name" class="model">—</span></div>
+      <div class="readings">
+        <div><span class="caption">Загрузка</span><strong id="gpu-load">—</strong></div>
+        <div class="heat"><span class="caption">Температура</span><strong id="gpu-temp">—</strong></div>
+        <canvas id="gpu-chart" class="chart" role="img" aria-label="Загрузка видеокарты, последние 60 секунд"></canvas>
+      </div>
+      <div id="gpu-details" class="card-foot"></div>
+    </section>
+
+    <section class="card compact" aria-labelledby="ram-label">
+      <div class="card-top"><h2 id="ram-label">Оперативная память</h2><strong id="ram-load">—</strong></div>
+      <progress id="ram-meter" max="100" aria-label="Занятость оперативной памяти"></progress>
+      <div class="card-foot"><span id="ram-used">—</span><span id="ram-temp"></span></div>
+    </section>
+
+    <section class="card compact disk" aria-labelledby="disk-label">
+      <div class="card-top"><h2 id="disk-label">Системный диск</h2><strong id="disk-free">—</strong></div>
+      <progress id="disk-meter" max="100" aria-label="Заполненность системного диска"></progress>
+      <div id="disk-details" class="card-foot"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="connection"><i></i><span>Подключение датчиков…</span></span>
+    <time id="updated"></time>
+  </footer>
+</body>
+</html>

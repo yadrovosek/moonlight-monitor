@@ -1,0 +1,16 @@
+{
+  "name": "moonlight-monitor",
+  "version": "1.0.0",
+  "description": "Виджет мониторинга ПК для Windows",
+  "author": "Moonlight",
+  "main": "main.cjs",
+  "scripts": { "start": "electron .", "build": "electron-builder --win nsis --x64" },
+  "devDependencies": { "electron": "45.6.0", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "Moonlight.Monitor",
+    "productName": "Moonlight Monitor",
+    "files": ["*.cjs", "ui/**/*", "package.json"],
+    "win": { "icon": "ui/moon.png", "signExecutable": false },
+    "nsis": { "artifactName": "Moonlight-Monitor-Setup-${version}.${ext}" }
+  }
+}
